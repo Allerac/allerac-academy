@@ -4,8 +4,6 @@
 
 Un tutorial dice: "ejecuta esto en la terminal". Aparece una pantalla negra (o casi) que pide un comando. Te bloqueas. ¿Qué es esto? ¿Y qué harías *antes* de ejecutar cualquier cosa?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. La terminal es una conversación por texto

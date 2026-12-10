@@ -4,8 +4,6 @@
 
 Una aplicación que usas todos los días tiene un botón nuevo. Alguien tuvo la idea, alguien lo hizo, alguien lo revisó, y un día apareció en tu pantalla. ¿Qué etapas te imaginas entre "alguien tuvo la idea" y "está en línea"?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Todo cambio recorre un camino

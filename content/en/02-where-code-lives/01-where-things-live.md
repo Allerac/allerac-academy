@@ -4,8 +4,6 @@
 
 You saved a file a moment ago, closed the window and... it is gone. Is it in Downloads? On the Desktop? In a folder whose name you do not remember? How would you explain exactly where it is, so someone else could find it?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. Files live in folders

@@ -4,8 +4,6 @@
 
 Tu tarea es "Añadir una sección con los módulos completados". Le pides todo de una vez a la IA, te devuelve doscientas líneas nuevas, las pegas, y la página se rompe. ¿Dónde está el error? ¿Cómo habrías trabajado para no llegar nunca a esa situación?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Paso pequeño, error pequeño

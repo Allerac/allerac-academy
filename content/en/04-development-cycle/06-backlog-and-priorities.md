@@ -4,8 +4,6 @@
 
 Your list of ideas for the page has ten items: dark mode, fix a broken link, new photo, contact section, change the font... You have one hour a week. Where do you start? And what if it were a team of five people with a hundred items?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. Backlog: everything not done yet

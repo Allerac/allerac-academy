@@ -45,6 +45,8 @@ Each lesson is one Markdown file with these fixed sections:
 | **Mission** | A practical, real-world task. The tutor checks it at the end. |
 | **Go deeper** | Optional curated videos (see below). |
 
+**Rule for the opening screen:** The first screen of a lesson shows only the problem, briefly and clearly — no prompts, hints or input boxes.
+
 ### Lesson flow
 
 1. Student sees the **problem** and tries to solve it.

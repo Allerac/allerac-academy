@@ -4,8 +4,6 @@
 
 Un pasajero perdió su vuelo de conexión y envió una queja en inglés. Tienes que responder de forma amable y clara, en 2 minutos. ¿Cómo lo harías?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Qué es un prompt

@@ -39,9 +39,8 @@ step("course map");
 // 2. Lesson: problem screen first
 await page.locator('a.lesson-node[href="#/lesson/00-first-day/01-ai-coworker"]').click();
 await page.getByText("O problema").waitFor();
-await page.locator("textarea.attempt").fill("Eu pediria desculpas e explicaria as opções.");
 await shot("02-problem");
-await page.getByRole("button", { name: "Tentei, vamos lá" }).click();
+await page.getByRole("button", { name: "Vamos lá" }).click();
 step("problem screen");
 
 // 3. First block, "didn't get it" -> tutor panel

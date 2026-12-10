@@ -4,8 +4,6 @@
 
 A sua lista de ideias para a página tem dez itens: modo escuro, corrigir um link quebrado, foto nova, seção de contato, trocar a fonte... Você tem uma hora por semana. Por onde começa? E se fosse um time de cinco pessoas com cem itens?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. Backlog: tudo que ainda não foi feito

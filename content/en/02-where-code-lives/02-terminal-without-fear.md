@@ -4,8 +4,6 @@
 
 A tutorial says: "run this in the terminal". A black (or nearly black) screen appears, asking for a command. You freeze. What is this? And what would you do *before* running anything?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. The terminal is a conversation in text

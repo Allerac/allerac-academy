@@ -4,8 +4,6 @@
 
 Your task is "Add a section with completed modules". You ask AI for everything at once, it returns two hundred new lines, you paste them, and the page breaks. Where is the mistake? How could you have worked so you never end up there?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. Small step, small mistake

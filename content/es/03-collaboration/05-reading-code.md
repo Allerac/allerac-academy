@@ -4,8 +4,6 @@
 
 Llegas a un proyecto con cientos de archivos, y alguien te pide: "cambia el texto de ese botón". Nunca viste ese código. ¿Por dónde empiezas a buscar?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. No necesitas entenderlo todo

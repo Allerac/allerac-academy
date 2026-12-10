@@ -4,8 +4,6 @@
 
 You join a project with hundreds of files, and someone asks: "change the text on that button". You have never seen this code. Where do you start looking?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. You do not need to understand everything
