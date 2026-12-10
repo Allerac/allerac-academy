@@ -11,8 +11,8 @@ import {
   recordTutorRequest,
 } from "./db";
 import { error, HttpError, intInRange, json, optionalString, readJson, requireStudentId } from "./http";
-import { askAlleracOne, isTutorConfigured, TutorUnavailableError } from "./tutor/allerac-one";
-import { buildContext, buildStudentMessage, buildSystemPrompt, type TutorTurn } from "./tutor/prompt";
+import { askAlleracOne, getTutorStatus, isTutorConfigured, TutorUnavailableError } from "./tutor/allerac-one";
+import { buildTutorMessage, type TutorTurn } from "./tutor/prompt";
 import type { Env } from "./types";
 
 const TUTOR_RATE_LIMIT = { requests: 30, minutes: 60 };
@@ -43,7 +43,7 @@ async function handleApi(request: Request, env: Env, ctx: ExecutionContext, url:
     return lesson ? json(publicLesson(lesson)) : error(404, "lesson_not_found");
   }
 
-  if (route === "GET /api/tutor/status") return json({ available: isTutorConfigured(env) });
+  if (route === "GET /api/tutor/status") return json({ available: await getTutorStatus(env) });
 
   if (route === "GET /api/progress") {
     const studentId = requireStudentId(request);
@@ -120,12 +120,9 @@ async function handleTutor(request: Request, env: Env, ctx: ExecutionContext, la
   const input = { lang, lesson, blockIndex, kind, selectedText, question, history } as const;
   try {
     const reply = await askAlleracOne(env, {
-      systemPrompt: buildSystemPrompt(lang),
-      context: buildContext(input),
-      history,
-      message: buildStudentMessage(input),
-      language: lang,
-      conversationId: `${studentId}:${lesson.id}`,
+      message: buildTutorMessage(input),
+      lang,
+      title: `Academy lesson ${lesson.number}`,
     });
     log(true);
     return json({ ok: true, reply });

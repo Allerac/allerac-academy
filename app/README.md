@@ -20,7 +20,7 @@ app/
     content.ts             Access to bundled content + student-safe views (no tutor notes)
     db.ts                  D1 queries
     http.ts                JSON/validation helpers, anonymous student id
-    tutor/prompt.ts        Builds the tutor prompt (system prompt, lesson context, notes)
+    tutor/prompt.ts        Builds the one text message sent to the tutor (lesson context, notes, history, question)
     tutor/allerac-one.ts   The only module that knows the Allerac One API shape
   public/                  Front end (map, lesson player, tutor panel)
     i18n/                  UI strings per language (pt, en, es; same keys in every file)
@@ -46,7 +46,7 @@ Optional: copy `.dev.vars.example` to `.dev.vars` to try the tutor against a loc
 
 ```bash
 npm run typecheck             # builds content, then tsc
-npm test                      # content parser tests (tutor notes never leak, all lessons parse)
+npm test                      # content parser tests (tutor notes never leak, all lessons parse) + tutor client tests (mocked fetch)
 npm run dev &                 # in another terminal
 npm run test:e2e              # smoke (pt): map -> full lesson -> "learn more" -> feedback -> progress,
                               # then languages: browser detection, PT/EN/ES switcher, saved choice, ?lang=, no tutor notes
@@ -72,7 +72,7 @@ Content edits need no code changes: edit the Markdown, then redeploy.
 
 ## API
 
-All `/api/*` requests take `?lang=pt|en|es` (unknown values fall back to `pt`; a lesson missing in a language falls back to its `pt` version). The front end picks the language from the saved choice (`localStorage` `academy.lang`), then the browser, then `pt`, and sends it on every call. The tutor answers in that language (`{{language}}` in the system prompt, plus a `language` field in the Allerac One request). Student requests send `X-Student-Id` (anonymous UUID kept in `localStorage`).
+All `/api/*` requests take `?lang=pt|en|es` (unknown values fall back to `pt`; a lesson missing in a language falls back to its `pt` version). The front end picks the language from the saved choice (`localStorage` `academy.lang`), then the browser, then `pt`, and sends it on every call. The tutor answers in that language (`Student language:` line in the message, plus the `locale` field of the Allerac One request). Student requests send `X-Student-Id` (anonymous UUID kept in `localStorage`).
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ All `/api/*` requests take `?lang=pt|en|es` (unknown values fall back to `pt`; a
 | POST | `/api/progress` | `{ lessonId, blockIndex }` (`blockIndex: null` = lesson done) |
 | POST | `/api/stuck` | "Didn't get it": `{ lessonId, blockIndex }` |
 | POST | `/api/feedback` | End-of-lesson: `{ lessonId, clarity: 1..5, hardest? }` |
-| GET | `/api/tutor/status` | `{ available }` (config present) |
+| GET | `/api/tutor/status` | `{ available }`: true only when `BOT_API_KEY` and both vars are set and the tutor unit answers `GET /api/v1/version` with a 2xx (result cached for 60 s) |
 | POST | `/api/tutor` | `{ lessonId, blockIndex, kind: "explain" \| "question", selectedText?, question?, history? }` -> `{ ok, reply }` or `503 tutor_unavailable` |
 
 The tutor endpoint is rate limited to 30 requests per student per hour.
@@ -91,12 +91,37 @@ The tutor endpoint is rate limited to 30 requests per student per hour.
 
 | Name | Type | Purpose |
 | --- | --- | --- |
-| `ALLERAC_ONE_BASE_URL` | var | Allerac One base URL (exposed through Cloudflare Tunnel) |
-| `ALLERAC_ONE_DOMAIN_SLUG` | var | The Allerac One unit that acts as the tutor |
+| `ALLERAC_ONE_BASE_URL` | var | Allerac One base URL, `https://tutor.allerac.ai` (set in `wrangler.jsonc`) |
+| `ALLERAC_ONE_DOMAIN_SLUG` | var | The Allerac One unit that acts as the tutor, `academy` (set in `wrangler.jsonc`) |
 | `BOT_API_KEY` | secret | API key for that unit. Never in `wrangler.jsonc`, never sent to the browser |
 | `DB` | D1 binding | Database `academy` |
 
-The tutor is "available" only when all three tutor settings are set. The Allerac One request shape lives only in `src/tutor/allerac-one.ts` and is a best guess for now (see the `TODO(allerac-one-contract)` notes there). The tutor system prompt is in [`/tutor/system-prompt.md`](../tutor/system-prompt.md).
+The tutor is "available" only when all three settings are set **and** the unit is reachable. If the secret is missing or the unit is down, `/api/tutor/status` returns `{ available: false }`, the UI shows its normal "Tutor indisponível no momento" notice, and `POST /api/tutor` answers `503 tutor_unavailable`. Nothing else is affected.
+
+## Tutor
+
+The Allerac One request shape lives only in `src/tutor/allerac-one.ts`. The Worker is stateless: **every tutor question creates a new conversation**.
+
+1. `POST {ALLERAC_ONE_BASE_URL}/api/v1/conversations` with `{ title, domainSlug: ALLERAC_ONE_DOMAIN_SLUG }`. The conversation id is read from `data.conversation.id`. The title is `Academy lesson <number>` and never contains student text.
+2. `POST {ALLERAC_ONE_BASE_URL}/api/v1/conversations/:id/messages` with `{ message, locale }`. `locale` is `pt`, `en` or `es`, from the student's course language. The reply is `data.message.content`.
+3. Both calls send `Authorization: Bearer <BOT_API_KEY>` and share one 25 s timeout.
+
+The Worker sends **no system prompt** (and no `postContext` or skill fields): the tutor persona lives in Allerac One (`skills/academy.md`). [`/tutor/system-prompt.md`](../tutor/system-prompt.md) is only a reference copy. Everything the tutor needs goes in `message`, as one text built by `buildTutorMessage` in `src/tutor/prompt.ts`:
+
+```text
+# Allerac Academy tutor request
+Student language: <pt|en|es>
+
+## Lesson context          (lesson, problem, block titles, current block, private tutor notes, mission)
+## Recent conversation     (last turns, oldest first; only when there is history)
+## Student question        (selected passage, if any, then the question; always last)
+```
+
+The message is capped at 100,000 characters. The oldest history turns are dropped first, then all history, and only as a last resort the lesson context is cut. The student's question is always kept. The tutor notes are in the message and must never be revealed (the persona in Allerac One has to say so).
+
+**Unavailable, not an error.** A 429, a 403 (including `conversation_limit_reached`, the daily cap is enforced in Allerac One), a 422, any other non-2xx, a timeout, a network error or an unexpected body all become `TutorUnavailableError`, and the student sees the usual unavailable state (`503 tutor_unavailable`). Error bodies and the key are never sent to the browser; the Worker logs only the step, the status and the error code.
+
+**Status probe.** `/api/tutor/status` calls `GET {base}/api/v1/version` (unauthenticated, no key sent, 3 s timeout) and caches the result in memory for 60 s per Worker instance, success or failure, so a down unit costs at most one short probe a minute and never slows or breaks the page.
 
 ## D1
 
@@ -145,19 +170,19 @@ npx wrangler login       # or CLOUDFLARE_API_TOKEN
 npm run deploy           # D1 migrations (remote) + wrangler deploy
 ```
 
-### Tutor (later)
+### Tutor secret
 
-When the tutor unit exists in Allerac One:
+`ALLERAC_ONE_BASE_URL` and `ALLERAC_ONE_DOMAIN_SLUG` are already in `wrangler.jsonc`. Once the `tutor` unit is up in Allerac One, set the key yourself (never in a file, a PR or a chat):
 
 ```bash
-npx wrangler secret put BOT_API_KEY
-# set ALLERAC_ONE_BASE_URL and ALLERAC_ONE_DOMAIN_SLUG in wrangler.jsonc "vars"
+cd app
+npx wrangler secret put BOT_API_KEY   # paste the key when prompted
+curl -s https://academy.allerac.ai/api/tutor/status   # {"available":true} once the unit answers (allow up to 60 s)
 ```
 
 ## TODO
 
 - **Login.** Progress uses an anonymous per-browser id. Clearing the browser or switching phones loses progress. Add real login (for example Cloudflare Access with one-time PIN, or GitHub sign-in) and map the anonymous id to the account.
-- **Allerac One contract.** Confirm endpoint, auth header and response field in `src/tutor/allerac-one.ts`.
 - **Tutor-led mission check.** Missions are self-reported ("Fiz a missão"); the tutor should verify them (for example by checking a GitHub link).
 - **Automatic tutor signals.** Data is stored (`tutor_requests`, `stuck_events`), but there is no review page yet.
 - **Translations.** Keep `content/en` and `content/es` in sync when a pt lesson changes (the parser tests fail if lessons, blocks or tutor notes differ between languages).
