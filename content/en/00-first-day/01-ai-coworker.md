@@ -2,7 +2,7 @@
 
 ## Problem
 
-A passenger missed their connecting flight and sent a complaint in English. You need to reply politely and clearly, in 2 minutes. How would you do it?
+You asked an AI: "reply to this customer complaint". You got a generic, cold text that you can't send. How do you get the AI to write exactly what you need?
 
 ## Blocks
 
