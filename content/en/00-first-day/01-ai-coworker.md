@@ -4,8 +4,6 @@
 
 A passenger missed their connecting flight and sent a complaint in English. You need to reply politely and clearly, in 2 minutes. How would you do it?
 
-*Try to think of a reply before you go on.*
-
 ## Blocks
 
 ### 1. What a prompt is

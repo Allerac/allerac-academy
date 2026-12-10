@@ -4,8 +4,6 @@
 
 A sua página está funcionando. Você quer testar um visual totalmente novo, mas não tem certeza de que vai ficar bom. Se der errado, a versão que funciona precisa continuar intacta. Como você testaria sem arriscar?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. Uma branch é uma linha paralela

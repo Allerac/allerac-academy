@@ -4,8 +4,6 @@
 
 Abres el historial de un proyecto para averiguar cuándo cambió un texto. La lista dice: "update", "fix", "cambios", "asdf", "ahora sí". ¿Cuál de esos commits cambió el texto? ¿Cómo los escribirías para que la respuesta fuera obvia?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. El historial es para el futuro

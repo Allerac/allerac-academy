@@ -59,7 +59,7 @@ async function assertNoNotes(page, where) {
   await page.getByText("Un pasajero perdió su vuelo de conexión", { exact: false }).waitFor();
   await assertNoNotes(page, "es problem");
   await shot(page, "lesson-problem-es");
-  await page.getByRole("button", { name: "Lo intenté, sigamos" }).click();
+  await page.getByRole("button", { name: "¡Vamos!" }).click();
   await page.getByText("Bloque 1 de 4").waitFor();
   await assertNoNotes(page, "es block");
   await page.getByRole("button", { name: "Quiero saber más" }).click();
@@ -94,7 +94,7 @@ async function assertNoNotes(page, where) {
   await page.getByText("The problem").waitFor();
   await assertNoNotes(page, "en problem");
   for (let i = 1; i <= 5; i++) {
-    await page.getByRole("button", { name: i === 1 ? "I tried, let's go" : "Continue" }).click();
+    await page.getByRole("button", { name: i === 1 ? "Let's go" : "Continue" }).click();
     await page.getByText(`Block ${i} of 5`).waitFor();
     await assertNoNotes(page, `en block ${i}`);
   }

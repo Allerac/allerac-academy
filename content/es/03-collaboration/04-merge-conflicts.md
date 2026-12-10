@@ -4,8 +4,6 @@
 
 Tú y una compañera editaron la misma frase del mismo archivo, cada una de una forma distinta, en ramas diferentes. A la hora de unirlas, GitHub avisa: "This branch has conflicts". ¿Cuál de las dos versiones es la correcta? ¿Y quién decide?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Qué es un conflicto

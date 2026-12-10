@@ -4,8 +4,6 @@
 
 You ask AI for help getting into an account. It replies: "paste your password here and I'll sort it out." Would you paste it?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. AI does not need your password

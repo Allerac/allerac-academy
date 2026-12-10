@@ -4,8 +4,6 @@
 
 You changed a document 5 times. Now your boss wants Tuesday's version, but you saved over it. What now?
 
-*Think: how would you avoid this next time?*
-
 ## Blocks
 
 ### 1. The version problem

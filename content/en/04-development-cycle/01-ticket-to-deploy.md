@@ -4,8 +4,6 @@
 
 An app you use every day got a new button. Someone had the idea, someone built it, someone checked it, and one day it showed up on your screen. What steps do you imagine between "someone had the idea" and "it's live"?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. Every change follows a path

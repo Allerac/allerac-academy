@@ -4,8 +4,6 @@
 
 Tu página funciona. Quieres probar un diseño completamente nuevo, pero no sabes si va a quedar bien. Si sale mal, la versión que funciona tiene que seguir intacta. ¿Cómo lo probarías sin arriesgarte?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Una rama es una línea paralela

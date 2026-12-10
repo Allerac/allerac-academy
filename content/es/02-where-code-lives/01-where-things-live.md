@@ -4,8 +4,6 @@
 
 Guardaste un archivo hace un momento, cerraste la ventana y... desapareció. ¿Está en Descargas? ¿En el Escritorio? ¿En una carpeta cuyo nombre no recuerdas? ¿Cómo explicarías exactamente dónde está, para que otra persona pueda encontrarlo?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Los archivos viven en carpetas

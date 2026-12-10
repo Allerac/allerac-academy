@@ -224,7 +224,6 @@ async function lessonPage(lessonId) {
     { type: "done" },
   ];
   let index = 0;
-  let problemAttempt = "";
 
   const progressBar = el("div", { class: "lesson-progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": screens.length - 1 });
   const segments = screens.slice(0, -1).map(() => el("span"));
@@ -282,11 +281,6 @@ async function lessonPage(lessonId) {
 
   function advance() {
     const screen = screens[index];
-    if (screen.type === "problem") {
-      const value = body.querySelector("textarea")?.value.trim();
-      if (value) problemAttempt = value;
-      if (problemAttempt) toast(t("lesson.problemThanks"));
-    }
     if (screen.type === "block") {
       localMark(lesson.id, screen.block.index);
       api.markBlock(lesson.id, screen.block.index).catch(() => {});
@@ -310,8 +304,6 @@ async function lessonPage(lessonId) {
         return el("section", { class: "screen problem-screen" }, [
           el("span", { class: "eyebrow" }, t("lesson.problem")),
           el("div", { class: "lesson-text problem-text", html: lesson.problemHtml }),
-          el("p", { class: "muted small" }, t("lesson.problemHint")),
-          el("textarea", { class: "attempt", rows: 3, placeholder: t("lesson.problemPlaceholder"), maxlength: 2000, "aria-label": t("lesson.problemPlaceholder") }, problemAttempt),
         ]);
       case "block": {
         const b = screen.block;

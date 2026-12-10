@@ -4,8 +4,6 @@
 
 Você salvou um arquivo agora há pouco, fechou a janela e... sumiu. Está em Downloads? Na Área de Trabalho? Numa pasta cujo nome você não lembra? Como você explicaria, para outra pessoa achar esse arquivo, exatamente onde ele está?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. Arquivos moram em pastas

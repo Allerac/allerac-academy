@@ -4,8 +4,6 @@
 
 A sua tarefa é "Adicionar uma seção com os módulos concluídos". Você pede tudo de uma vez para a IA, ela devolve duzentas linhas novas, você cola, e a página quebrou. Onde está o erro? Como você teria trabalhado para nunca chegar nessa situação?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. Passo pequeno, erro pequeno

@@ -4,8 +4,6 @@
 
 You open a project's history to find out when a piece of text changed. The list says: "update", "fix", "changes", "asdf", "this time for real". Which of those commits changed the text? How would you write them so the answer is obvious?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. History is for the future

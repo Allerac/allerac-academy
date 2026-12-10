@@ -4,8 +4,6 @@
 
 Você mudou um documento 5 vezes. Agora seu chefe quer a versão de terça-feira, mas você salvou por cima. E agora?
 
-*Pense: como você evitaria isso da próxima vez?*
-
 ## Blocos
 
 ### 1. O problema das versões

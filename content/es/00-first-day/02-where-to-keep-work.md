@@ -4,8 +4,6 @@
 
 Cambiaste un documento 5 veces. Ahora tu jefe quiere la versión del martes, pero guardaste encima. ¿Y ahora qué?
 
-*Piensa: ¿cómo lo evitarías la próxima vez?*
-
 ## Bloques
 
 ### 1. El problema de las versiones

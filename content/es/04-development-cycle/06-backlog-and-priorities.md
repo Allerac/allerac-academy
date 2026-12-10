@@ -4,8 +4,6 @@
 
 Tu lista de ideas para la página tiene diez puntos: modo oscuro, corregir un enlace roto, foto nueva, sección de contacto, cambiar la fuente... Tienes una hora a la semana. ¿Por dónde empiezas? ¿Y si fuera un equipo de cinco personas con cien puntos?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. Backlog: todo lo que aún no se ha hecho

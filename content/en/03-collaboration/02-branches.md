@@ -4,8 +4,6 @@
 
 Your page works. You want to try a completely new look, but you are not sure it will turn out well. If it goes wrong, the version that works needs to stay intact. How would you try it without taking a risk?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. A branch is a parallel line

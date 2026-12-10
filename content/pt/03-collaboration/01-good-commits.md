@@ -4,8 +4,6 @@
 
 Você abre o histórico de um projeto para descobrir quando um texto mudou. A lista diz: "update", "fix", "mudanças", "asdf", "agora vai". Qual desses commits mudou o texto? Como você escreveria para que a resposta fosse óbvia?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. O histórico é para o futuro

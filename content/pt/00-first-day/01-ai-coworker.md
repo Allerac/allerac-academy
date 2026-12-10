@@ -4,8 +4,6 @@
 
 Um passageiro perdeu a conexão e mandou uma reclamação em inglês. Você precisa responder de forma educada e clara, em 2 minutos. Como você faria?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. O que é um prompt

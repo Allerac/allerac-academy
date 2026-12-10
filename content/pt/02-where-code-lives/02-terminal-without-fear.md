@@ -4,8 +4,6 @@
 
 Um tutorial diz: "rode isto no terminal". Aparece uma tela preta (ou quase) pedindo um comando. Você trava. O que é isso? E o que você faria *antes* de rodar qualquer coisa?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. O terminal é uma conversa por texto

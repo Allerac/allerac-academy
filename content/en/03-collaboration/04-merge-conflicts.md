@@ -4,8 +4,6 @@
 
 You and a colleague edited the same sentence in the same file, each in a different way, on different branches. When it is time to merge, GitHub warns: "This branch has conflicts". Which of the two versions is right? And who decides?
 
-*Try to think of an answer before you go on.*
-
 ## Blocks
 
 ### 1. What a conflict is

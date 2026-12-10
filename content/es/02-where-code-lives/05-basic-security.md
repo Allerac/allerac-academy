@@ -4,8 +4,6 @@
 
 Le pides ayuda a la IA para entrar en una cuenta. Te responde: "pega aquí tu contraseña y lo soluciono." ¿La pegarías?
 
-*Intenta pensar en una respuesta antes de seguir.*
-
 ## Bloques
 
 ### 1. La IA no necesita tu contraseña

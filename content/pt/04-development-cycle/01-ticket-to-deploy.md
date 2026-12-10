@@ -4,8 +4,6 @@
 
 Um aplicativo que você usa todo dia ganhou um botão novo. Alguém teve a ideia, alguém fez, alguém conferiu, e um dia aquilo apareceu na sua tela. Que etapas você imagina entre "alguém teve a ideia" e "está no ar"?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. Toda mudança percorre um caminho

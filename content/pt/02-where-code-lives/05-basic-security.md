@@ -4,8 +4,6 @@
 
 Você pede ajuda à IA para entrar numa conta. Ela responde: "cola aqui a sua senha que eu resolvo." Você colaria?
 
-*Tente pensar numa resposta antes de seguir.*
-
 ## Blocos
 
 ### 1. A IA não precisa da sua senha
