@@ -281,6 +281,7 @@ test("status: true when the version probe returns 2xx", async () => {
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, "https://tutor.example.test/api/v1/version");
   assert.equal(calls[0].init.method, "GET");
+  assert.equal(calls[0].init.headers?.Authorization, undefined, "the key must not be sent to the version probe");
 });
 
 for (const status of [401, 404, 500, 502, 503]) {

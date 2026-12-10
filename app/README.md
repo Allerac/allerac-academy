@@ -121,7 +121,7 @@ The message is capped at 100,000 characters. The oldest history turns are droppe
 
 **Unavailable, not an error.** A 429, a 403 (including `conversation_limit_reached`, the daily cap is enforced in Allerac One), a 422, any other non-2xx, a timeout, a network error or an unexpected body all become `TutorUnavailableError`, and the student sees the usual unavailable state (`503 tutor_unavailable`). Error bodies and the key are never sent to the browser; the Worker logs only the step, the status and the error code.
 
-**Status probe.** `/api/tutor/status` calls `GET {base}/api/v1/version` (3 s timeout) and caches the result in memory for 60 s per Worker instance, success or failure, so a down unit costs at most one short probe a minute and never slows or breaks the page.
+**Status probe.** `/api/tutor/status` calls `GET {base}/api/v1/version` (unauthenticated, no key sent, 3 s timeout) and caches the result in memory for 60 s per Worker instance, success or failure, so a down unit costs at most one short probe a minute and never slows or breaks the page.
 
 ## D1
 

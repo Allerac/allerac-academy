@@ -10,7 +10,7 @@
 //   1. POST {base}/api/v1/conversations           { title, domainSlug }  -> data.conversation.id
 //   2. POST {base}/api/v1/conversations/:id/messages  { message, locale } -> data.message.content
 //   Both with `Authorization: Bearer <BOT_API_KEY>`.
-//   GET {base}/api/v1/version is used as a cached health probe for /api/tutor/status.
+//   GET {base}/api/v1/version (unauthenticated, no key sent) is used as a cached health probe for /api/tutor/status.
 // No system prompt is sent: the persona lives in Allerac One (skills/academy.md).
 //
 // Anything that goes wrong (429, 403 including conversation_limit_reached, 422,
@@ -164,7 +164,6 @@ export async function getTutorStatus(env: Env, now: number = Date.now()): Promis
   try {
     const response = await fetch(`${base}/api/v1/version`, {
       method: "GET",
-      headers: { Authorization: `Bearer ${env.BOT_API_KEY}` },
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
     available = response.ok;
