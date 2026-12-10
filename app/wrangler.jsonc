@@ -33,10 +33,11 @@
   ],
 
   "vars": {
-    // Allerac One base URL, e.g. https://one.allerac.ai (exposed via Cloudflare Tunnel). Empty = tutor unavailable.
-    "ALLERAC_ONE_BASE_URL": "",
-    // Allerac One unit (domain) that acts as the tutor. Empty = tutor unavailable.
-    "ALLERAC_ONE_DOMAIN_SLUG": ""
+    // Allerac One tutor unit. The tutor stays unavailable until the secret BOT_API_KEY is set
+    // and the unit answers GET /api/v1/version. Empty values = tutor unavailable.
+    "ALLERAC_ONE_BASE_URL": "https://tutor.allerac.ai",
+    // Allerac One unit (domain) that acts as the tutor.
+    "ALLERAC_ONE_DOMAIN_SLUG": "academy"
   }
   // Secret (not in this file): BOT_API_KEY. Set with `wrangler secret put BOT_API_KEY`,
   // or in app/.dev.vars for local development.
