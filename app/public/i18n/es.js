@@ -7,6 +7,7 @@ export default {
   "app.loading": "Cargando…",
   "app.error": "Algo salió mal. Revisa tu conexión e inténtalo de nuevo.",
   "app.retry": "Intentar de nuevo",
+  "app.errorDetail": "Detalles: {detail}",
   "app.language": "Idioma",
 
   "map.weeklyGoal": "Meta de la semana",
