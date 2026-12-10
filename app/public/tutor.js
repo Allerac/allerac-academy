@@ -5,6 +5,7 @@
 import { api, ApiError } from "./api.js";
 import { t } from "./i18n/index.js";
 import { el } from "./dom.js";
+import { renderMarkdown } from "./markdown.js";
 
 let state = null; // { lessonId, getBlockIndex, history, available }
 let sheet = null;
@@ -101,7 +102,9 @@ async function send({ kind, selectedText = "", question = "" }) {
       history: state.history,
     });
     pending.classList.remove("pending");
-    pending.querySelector(".msg-text").textContent = res.reply;
+    const reply = pending.querySelector(".msg-text");
+    reply.classList.add("md");
+    reply.replaceChildren(renderMarkdown(res.reply)); // DOM nodes built by renderMarkdown, no innerHTML
     state.history.push({ role: "student", text: [selectedText, question].filter(Boolean).join("\n\n") });
     state.history.push({ role: "tutor", text: res.reply });
     state.available = true;
@@ -123,8 +126,12 @@ function buildSheet() {
     el("p", {}, t("tutor.unavailableHint")),
   ]);
   const input = el("textarea", { rows: 1, placeholder: t("tutor.placeholder"), maxlength: 1000, "aria-label": t("tutor.placeholder") });
-  const sendBtn = el("button", { type: "submit", class: "btn btn-primary" }, t("tutor.send"));
-  const form = el("form", { class: "tutor-form" }, [input, sendBtn]);
+  // Paper-plane icon from the OpenWorld chat (Phosphor "paper-plane-tilt", bold).
+  const sendIcon = svgIcon(
+    "M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z",
+  );
+  const sendBtn = el("button", { type: "submit", class: "tutor-send", "aria-label": t("tutor.send"), title: t("tutor.send") }, sendIcon);
+  const form = el("form", { class: "tutor-form" }, [el("div", { class: "tutor-input-wrap" }, [input, sendBtn])]);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const q = input.value.trim();
@@ -152,7 +159,7 @@ function buildSheet() {
       empty.remove();
       const msg = el("div", { class: `msg msg-${role}` }, [
         quote ? el("blockquote", { class: "msg-quote" }, quote) : null,
-        el("p", { class: "msg-text" }, text),
+        el(role === "tutor" ? "div" : "p", { class: "msg-text" }, text),
       ]);
       messages.append(msg);
       messages.scrollTop = messages.scrollHeight;
@@ -164,4 +171,17 @@ function buildSheet() {
       root.classList.toggle("is-unavailable", Boolean(unavailable));
     },
   };
+}
+
+/** Inline SVG icon (decorative; the button carries the accessible label). */
+function svgIcon(pathData) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 256 256");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", pathData);
+  svg.append(path);
+  return svg;
 }
