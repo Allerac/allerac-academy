@@ -2,7 +2,7 @@
 
 ## Problema
 
-Um passageiro perdeu a conexão e mandou uma reclamação em inglês. Você precisa responder de forma educada e clara, em 2 minutos. Como você faria?
+Você pediu para uma IA: "responde essa reclamação de um cliente". Veio um texto genérico e frio, que não dá para enviar. Como fazer a IA escrever exatamente o que você precisa?
 
 ## Blocos
 

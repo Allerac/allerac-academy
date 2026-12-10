@@ -2,7 +2,7 @@
 
 ## Problema
 
-Un pasajero perdió su vuelo de conexión y envió una queja en inglés. Tienes que responder de forma amable y clara, en 2 minutos. ¿Cómo lo harías?
+Le pediste a una IA: "responde esta queja de un cliente". Te dio un texto genérico y frío, que no se puede enviar. ¿Cómo haces para que la IA escriba exactamente lo que necesitas?
 
 ## Bloques
 
