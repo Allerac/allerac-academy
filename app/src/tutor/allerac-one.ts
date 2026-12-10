@@ -56,7 +56,10 @@ export function isTutorConfigured(env: Env): boolean {
 }
 
 function baseUrl(env: Env): string {
-  return env.ALLERAC_ONE_BASE_URL!.trim().replace(/\/+$/, "");
+  let url = env.ALLERAC_ONE_BASE_URL!.trim();
+  // Strip trailing slashes without a regex (avoids polynomial backtracking).
+  while (url.endsWith("/")) url = url.slice(0, -1);
+  return url;
 }
 
 /** Logs the status and, if present, the error code. Never the body or the key. */
