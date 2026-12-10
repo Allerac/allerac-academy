@@ -221,7 +221,7 @@ async function lessonPage(lessonId) {
   try {
     lesson = await api.lesson(lessonId);
   } catch (err) {
-    if (err.status !== 404) console.error(`[academy] could not load lesson ${lessonId}`, err);
+    if (err.status !== 404) console.error("[academy] could not load lesson", lessonId, err);
     render(err.status === 404 ? el("div", { class: "center-screen" }, [el("p", {}, t("lesson.notFound")), el("a", { class: "btn", href: "#/" }, t("lesson.doneMap"))]) : errorView(() => lessonPage(lessonId), err));
     return;
   }
