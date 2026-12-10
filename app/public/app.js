@@ -30,8 +30,9 @@ async function start() {
     progress = p.progress;
     tutorAvailable = s.available;
     route();
-  } catch {
-    render(errorView(start));
+  } catch (err) {
+    console.error("[academy] could not load the course map", err);
+    render(errorView(start, err));
   }
 }
 
@@ -51,10 +52,20 @@ function loading() {
   return el("div", { class: "center-screen" }, [el("div", { class: "spinner", "aria-hidden": "true" }), el("p", {}, t("app.loading"))]);
 }
 
-function errorView(retry) {
+/** Short, non-sensitive description of a failure, e.g. "http_500", "network", "TypeError". */
+function errorDetail(err) {
+  if (!err) return "";
+  if (typeof err.status === "number") return `http_${err.status}${err.code ? ` ${err.code}` : ""}`;
+  if (err.name === "TypeError" && /fetch|network|load failed/i.test(err.message ?? "")) return "network";
+  return err.name || "error";
+}
+
+function errorView(retry, err) {
+  const detail = errorDetail(err);
   return el("div", { class: "center-screen" }, [
     el("p", {}, t("app.error")),
     el("button", { class: "btn btn-primary", type: "button", onclick: retry }, t("app.retry")),
+    detail ? el("p", { class: "error-detail muted small" }, t("app.errorDetail", { detail })) : null,
   ]);
 }
 
@@ -210,7 +221,8 @@ async function lessonPage(lessonId) {
   try {
     lesson = await api.lesson(lessonId);
   } catch (err) {
-    render(err.status === 404 ? el("div", { class: "center-screen" }, [el("p", {}, t("lesson.notFound")), el("a", { class: "btn", href: "#/" }, t("lesson.doneMap"))]) : errorView(() => lessonPage(lessonId)));
+    if (err.status !== 404) console.error("[academy] could not load lesson", lessonId, err);
+    render(err.status === 404 ? el("div", { class: "center-screen" }, [el("p", {}, t("lesson.notFound")), el("a", { class: "btn", href: "#/" }, t("lesson.doneMap"))]) : errorView(() => lessonPage(lessonId), err));
     return;
   }
   if (location.hash.replace(/^#\/?/, "") !== `lesson/${lessonId}`) return; // navigated away
